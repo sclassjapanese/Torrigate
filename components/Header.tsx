@@ -14,26 +14,22 @@ export default function Header() {
   return (
     <header className="site-header">
       <div className="container nav-wrap">
-        <Link href="/" className="brand" aria-label="Torrigate Beranda">
+
+        <Link href="/" className="brand">
           <Image
             src="/images/logo-torrigate.png"
-            alt="Torrigate - Your Gateway to Japan"
+            alt="Torrigate"
             width={180}
-            height={60}
+            height={70}
             priority
-            className="brand-logo"
-            style={{
-              width: '180px',
-              height: 'auto',
-              objectFit: 'contain',
-            }}
+            className="header-logo"
           />
         </Link>
 
-        <nav>
-          {links.map((x) => (
-            <Link key={x.href} href={x.href}>
-              {x.label}
+        <nav className="header-nav">
+          {links.map((link) => (
+            <Link key={link.href} href={link.href}>
+              {link.label}
             </Link>
           ))}
         </nav>
@@ -46,6 +42,7 @@ export default function Header() {
         >
           Instagram ↗
         </a>
+
       </div>
     </header>
   );
