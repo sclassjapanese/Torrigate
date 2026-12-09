@@ -1,0 +1,4 @@
+import type {Metadata} from 'next'; import ArticleCard from '@/components/ArticleCard'; import {getArticles} from '@/lib/articles';
+export const metadata:Metadata={title:'Artikel & Informasi Jepang',description:'Baca artikel edukatif Torrigate seputar dunia kerja, magang, bahasa, dan budaya Jepang.'};
+export const dynamic='force-dynamic';
+export default async function Articles(){const articles=await getArticles();return <><section className="page-hero"><div className="container"><span className="eyebrow">THE TORRIGATE JOURNAL</span><h1>Artikel & Wawasan</h1><p>Informasi, pengetahuan, dan perspektif baru tentang Jepang.</p></div></section><section className="section"><div className="container"><div className="article-list">{articles.map(a=><ArticleCard key={a.slug} article={a}/>)}</div></div></section></>}
